@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kingsleys Chicken - Store Portal & Console</title>
+    <meta name="description" content="Centralized resource hub, POS package deployments, and digital signage asset management for Kingsleys Chicken locations.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Clean External Stylesheet -->
+    <link rel="stylesheet" href="/static/css/landing.css">
+</head>
+<body>
+
+    <header id="landing-header">
+        <div class="container nav-wrapper">
+            <a href="#" class="logo" id="brand-logo-link">
+                <img src="/static/img/logo.png" alt="Kingsleys Chicken Logo" class="logo-img">
+                <span class="logo-text">Kingsleys <span>Console</span></span>
+            </a>
+            <nav class="nav-links" id="main-navigation">
+                <a href="/console" class="btn btn-primary btn-sm" id="nav-cta-launch">LOGIN</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="hero-section">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-tagline" id="hero-tag">
+                    <i class="fa-solid fa-store"></i> Franchise Operations Center
+                </div>
+                <h1 id="main-title" class="text-gradient">Kingsleys Chicken Store Portal</h1>
+                <p id="main-subtitle">
+                    The secure central directory for managing POS system packages, menu displays, digital marketing media, and back-office store data across all store terminals.
+                </p>
+                <div class="hero-actions">
+                    <a href="/console" class="btn btn-primary" id="hero-cta-primary">
+                        Launch Console <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="https://kingsleyschicken.com" class="btn btn-outline" id="hero-cta-secondary" target="_blank">
+                        Official Website <i class="fa-solid fa-globe"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="console-mock" aria-hidden="true">
+                <div class="console-mock-bar">
+                    <span></span><span></span><span class="dot-red"></span>
+                    <span class="console-mock-title">store-console / overview</span>
+                </div>
+                <div class="console-mock-body">
+                    <div class="mock-row">
+                        <div class="mock-row-left">
+                            <div class="mock-icon"><i class="fa-solid fa-box-open"></i></div>
+                            <div class="mock-row-text">
+                                <div class="mock-row-title">Packages Uploaded</div>
+                                <div class="mock-row-sub">Active repository volumes</div>
+                            </div>
+                        </div>
+                        <span class="mock-status">24 Active</span>
+                    </div>
+                    <div class="mock-row">
+                        <div class="mock-row-left">
+                            <div class="mock-icon"><i class="fa-solid fa-terminal"></i></div>
+                            <div class="mock-row-text">
+                                <div class="mock-row-title">Machine Diagnostics</div>
+                                <div class="mock-row-sub">Terminal log streams</div>
+                            </div>
+                        </div>
+                        <span class="mock-status">Online</span>
+                    </div>
+                    <div class="mock-row">
+                        <div class="mock-row-left">
+                            <div class="mock-icon"><i class="fa-solid fa-server"></i></div>
+                            <div class="mock-row-text">
+                                <div class="mock-row-title">Node Sync Status</div>
+                                <div class="mock-row-sub">All registers synchronized</div>
+                            </div>
+                        </div>
+                        <span class="mock-status">Synced</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="eyebrow">Services</span>
+                <h2>Centralized Operations & Deployment</h2>
+                <p>Designed to maintain operational consistency, speed, and accuracy across all franchise nodes.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card" id="srv-pos">
+                    <span class="service-index">01</span>
+                    <div class="service-icon-wrapper"><i class="fa-solid fa-upload"></i></div>
+                    <h3>Package Upload & Release</h3>
+                    <p>Upload and index new store terminal packages, update POS system binaries, and deploy menu configurations safely to network nodes.</p>
+                </div>
+                <div class="service-card" id="srv-signage">
+                    <span class="service-index">02</span>
+                    <div class="service-icon-wrapper"><i class="fa-solid fa-terminal"></i></div>
+                    <h3>Machine Logs & Diagnostics</h3>
+                    <p>Inspect real-time system log files, terminal stdout streams, and error tracebacks across all registers with built-in preview and editor tools.</p>
+                </div>
+                <div class="service-card" id="srv-audit">
+                    <span class="service-index">03</span>
+                    <div class="service-icon-wrapper"><i class="fa-solid fa-arrows-rotate"></i></div>
+                    <h3>Node Sync & Auditing</h3>
+                    <p>Track download sync history, verify register file hashes, audit system license keys, and trigger package rollbacks instantly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="security-info" id="security-section">
+        <div class="container">
+            <div class="security-card">
+                <div class="security-icon-left"><i class="fa-solid fa-shield-halved"></i></div>
+                <div>
+                    <h2>Secure Franchise Access Controls</h2>
+                    <p>All data transfers, package uploads, and remote sync configurations are encrypted. Store permissions are signed cryptographically to prevent unauthorized menu changes, ensuring POS security is strictly maintained at every franchise register.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="landing-footer">
+        <div class="container">
+            <p class="footer-note">Confidential System - Internal Use Only.</p>
+            <p class="footer-copyright">&copy; 2026 Kingsleys Chicken &middot; <a href="https://www.techscapesolution.com" target="_blank">TechScape Solution</a></p>
+            <div class="footer-links" id="footer-menu">
+                <a href="https://kingsleyschicken.com" target="_blank" id="footer-link-official">kingsleyschicken.com</a>
+                <span class="divider">|</span>
+                <a href="/terms" id="footer-link-terms">Terms & Policy</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

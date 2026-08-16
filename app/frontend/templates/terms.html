@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kingsleys Chicken - Terms & Policy</title>
+    <!-- Google Fonts: Inter and Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Landing Page Styling -->
+    <link rel="stylesheet" href="/static/css/landing.css">
+    <style>
+        .terms-content {
+            padding: 160px 0 100px 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .terms-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(12px);
+        }
+        .terms-card h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+        .terms-date {
+            font-size: 13px;
+            color: var(--color-primary);
+            margin-bottom: 24px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .terms-section {
+            margin-bottom: 24px;
+        }
+        .terms-section h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: var(--color-accent);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 6px;
+        }
+        .terms-section p {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        .terms-section ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            font-size: 14.5px;
+        }
+        .terms-section li {
+            margin-bottom: 6px;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .back-link:hover {
+            color: var(--color-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="landing-header">
+        <div class="container nav-wrapper">
+            <a href="/" class="logo" id="brand-logo-link">
+                <img src="/static/img/logo.png" alt="Kingsleys Chicken Logo" class="logo-img">
+                <span class="logo-text">Kingsleys <span>Console</span></span>
+            </a>
+            <nav class="nav-links" id="main-navigation">
+                <a href="/console" class="btn btn-primary btn-sm" id="nav-cta-launch">LOGIN</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Terms Content -->
+    <main class="container terms-content">
+        <a href="/" class="back-link" id="btn-back-home">
+            <i class="fa-solid fa-arrow-left"></i> Back to Portal Home
+        </a>
+        
+        <div class="terms-card" id="terms-info-card">
+            <h1>System Terms & Usage Policy</h1>
+
+            <div class="terms-section">
+                <h3>1. Authorized Access & Accountability</h3>
+                <p>
+                    This console is a proprietary system dedicated to Kingsleys Chicken retail operations. Authorized employees and store managers are strictly prohibited from sharing login credentials, console tokens, or PIN keys.
+                </p>
+                <p>
+                    All actions performed under your credentials—including package uploads, deletion events, and database sync modifications—are logged and mapped directly to your user account for security auditing.
+                </p>
+            </div>
+
+            <div class="terms-section">
+                <h3>2. Software & Package Integrity</h3>
+                <p>
+                    When deploying POS updates, price configuration files, or database schemas:
+                </p>
+                <ul>
+                    <li>Packages must be compiled and verified using official internal repository channels.</li>
+                    <li>Cryptographic hash validation must be completed before starting sync runs.</li>
+                    <li>Unauthorized modification of POS terminal configurations is strictly prohibited.</li>
+                </ul>
+            </div>
+
+            <div class="terms-section">
+                <h3>3. Asset Licensing & Usage</h3>
+                <p>
+                    Digital signage files, promotional assets, and brand media stored within this repository are intellectual property of Kingsleys Chicken. These assets must only be distributed to authorized hardware terminals located inside official franchise storefronts.
+                </p>
+            </div>
+
+            <div class="terms-section">
+                <h3>4. Data Auditing & Backups</h3>
+                <p>
+                    All store transaction backups, diagnostic logs, and report tables are treated as confidential company data. System administrators reserve the right to monitor repository data flows to maintain network security and system stability.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="landing-footer">
+        <div class="container">
+            <p class="footer-note">Confidential System - Internal Use Only.</p>
+            <p class="footer-copyright">&copy; 2026 Kingsleys Chicken &middot; <a href="https://www.techscapesolution.com" target="_blank">TechScape Solution</a></p>
+            <div class="footer-links" id="footer-menu">
+                <a href="https://kingsleyschicken.com" target="_blank" id="footer-link-official">kingsleyschicken.com</a>
+                <span class="divider">|</span>
+                <a href="/" id="footer-link-home">Portal Home</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

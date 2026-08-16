@@ -1,0 +1,12 @@
+{
+  "app_name": "Web File Explorer",
+  "version": "1.0.0",
+  "theme": "glassmorphism-dark",
+  "max_upload_size_mb": 100,
+  "features": {
+    "search": true,
+    "previews": true,
+    "edit": true,
+    "compression": true
+  }
+}

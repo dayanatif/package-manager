@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: file_explorer_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_9938827
+      MYSQL_DATABASE: edge_package_manager
+      MYSQL_USER: edge_user
+      MYSQL_PASSWORD: edge_password_123
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - moodle-network
+    restart: unless-stopped
+
+  explorer:
+    build: .
+    container_name: file_explorer_app
+    ports:
+      - "8081:5000"
+    depends_on:
+      - db
+    volumes:
+      - /home/raodayan:/app/files
+      - /srv/repo1:/srv/repo1
+      - /srv/repo2:/srv/repo2
+    environment:
+      - ROOT_PATH=/app/files
+      - REPO1_PATH=/srv/repo1
+      - REPO2_PATH=/srv/repo2
+      - DELETE_PIN=1234
+      - DISPLAY_PATH_PREFIX=/home/raodayan
+      - SECRET_KEY=your-secret-key-9938827
+      - APP_PASSWORD=password123
+      - MYSQL_HOST=db
+      - MYSQL_DATABASE=edge_package_manager
+      - MYSQL_USER=edge_user
+      - MYSQL_PASSWORD=edge_password_123
+    networks:
+      - moodle-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=moodle-network"
+      - "traefik.http.routers.explorer-secure.rule=Host(`package.projectkingsleys.com`)"
+      - "traefik.http.routers.explorer-secure.entrypoints=websecure"
+      - "traefik.http.routers.explorer-secure.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.explorer-secure.service=explorer"
+      - "traefik.http.services.explorer.loadbalancer.server.port=5000"
+      - "traefik.http.routers.explorer-http.rule=Host(`package.projectkingsleys.com`)"
+      - "traefik.http.routers.explorer-http.entrypoints=web"
+      - "traefik.http.routers.explorer-http.service=noop@internal"
+      - "traefik.http.routers.explorer-http.middlewares=explorer-redirect-https"
+      - "traefik.http.middlewares.explorer-redirect-https.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.explorer-redirect-https.redirectscheme.permanent=true"
+    restart: unless-stopped
+
+networks:
+  moodle-network:
+    external: true
+
+volumes:
+  db_data:
+

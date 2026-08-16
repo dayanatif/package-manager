@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web File Explorer</title>
+    <!-- Google Fonts: Inter and Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/static/img/logo.png">
+</head>
+<body>
+    <!-- App Container -->
+    <div id="app" class="app-container">
+        <!-- Auth Overlay (Password Protected Mode) -->
+        <div id="auth-overlay" class="auth-overlay hidden">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <img src="/static/img/logo.png" alt="Kingsleys Logo" class="auth-logo-img">
+                    <h2>Access Required</h2>
+                    <p>Enter your credentials to access the console</p>
+                </div>
+                <form id="auth-form" class="auth-form">
+                    <div class="input-group">
+                        <i class="fa-solid fa-user input-icon"></i>
+                        <input type="text" id="auth-username" placeholder="Username (e.g. Admin)" required autocomplete="username">
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="auth-password" placeholder="Password" required autocomplete="current-password">
+                        <i class="fa-solid fa-eye password-toggle-icon" id="toggle-password"></i>
+                    </div>
+                    <div id="auth-error" class="auth-error hidden">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Invalid username or password. Please try again.
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        Unlock <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Sidebar / Navigation Menu (Left) -->
+        <aside class="sidebar-nav">
+            <div class="nav-brand">
+                <img src="/static/img/logo.png" alt="Kingsleys Logo" class="brand-logo-img">
+                <span class="brand-name">Package Manager</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <!-- Repository Group -->
+                <div class="menu-category">REPOSITORIES</div>
+                <a href="#" class="nav-item active" id="btn-repo1-view" data-tab="repo1">
+                    <i class="fa-solid fa-database text-accent"></i>
+                    <span>Repository 1 <small style="display:block;font-size:10px;color:var(--text-muted)">B2</small></span>
+                </a>
+                <a href="#" class="nav-item" id="btn-repo2-view" data-tab="repo2">
+                    <i class="fa-solid fa-database text-success"></i>
+                    <span>Repository 2 <small style="display:block;font-size:10px;color:var(--text-muted)">GCP Store</small></span>
+                </a>
+                
+                <!-- Package Group -->
+                <div class="menu-category">PACKAGES</div>
+                <a href="#" class="nav-item" id="btn-packages-view" data-tab="packages">
+                    <i class="fa-solid fa-box-archive"></i>
+                    <span>Package Admin</span>
+                </a>
+                
+                <!-- Administration -->
+                <div class="menu-category">MANAGEMENT</div>
+                <a href="#" class="nav-item" id="btn-users-view" data-tab="users">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <span>User Adminis.</span>
+                </a>
+                <a href="#" class="nav-item" id="btn-licenses-view" data-tab="licenses">
+                    <i class="fa-solid fa-key"></i>
+                    <span>License Adminis.</span>
+                </a>
+                <a href="#" class="nav-item" id="btn-admin-view" data-tab="admin">
+                    <i class="fa-solid fa-gears"></i>
+                    <span>Admin (Site User)</span>
+                </a>
+            </nav>
+
+            <div class="nav-footer">
+                <button id="btn-logout" class="btn btn-logout hidden">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <!-- Header Bar -->
+            <header class="workspace-header">
+                <div class="search-container">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search files & folders...">
+                    <button id="btn-clear-search" class="btn-clear hidden"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                
+                <div class="actions-group">
+                    <button id="btn-upload-trigger-header" class="btn btn-secondary" title="Upload file to current folder">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> <span>Upload</span>
+                    </button>
+                    <button id="btn-new-folder-trigger-header" class="btn btn-secondary" title="Create new folder">
+                        <i class="fa-solid fa-folder-plus"></i> <span>New Folder</span>
+                    </button>
+                    <button id="btn-refresh" class="btn btn-secondary" title="Refresh folder">
+                        <i class="fa-solid fa-arrows-rotate"></i> <span>Refresh</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- File Explorer View Container (shown only for Repo 1 / Repo 2 tabs) -->
+            <div id="file-explorer-view-container">
+                <!-- Breadcrumbs / Location Bar -->
+                <section class="location-bar">
+                <div class="breadcrumb-container">
+                    <i class="fa-solid fa-location-dot location-icon"></i>
+                    <div id="breadcrumbs" class="breadcrumbs">
+                        <!-- Loaded Dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Content Area split into Explorer Table and Details Sidebar -->
+            <div class="content-split">
+                <!-- File Browser View -->
+                <div class="browser-pane">
+                    <!-- Dropzone overlay -->
+                    <div id="dropzone" class="dropzone-overlay">
+                        <div class="dropzone-message">
+                            <i class="fa-solid fa-cloud-arrow-up drop-icon"></i>
+                            <p>Drag & Drop files here to upload</p>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="file-table" id="file-table">
+                            <thead>
+                                <tr>
+                                    <th class="col-check">
+                                        <input type="checkbox" id="select-all-checkbox" class="styled-checkbox">
+                                    </th>
+                                    <th class="col-name sortable" data-sort="name">
+                                        Name <i class="fa-solid fa-sort"></i>
+                                    </th>
+                                    <th class="col-size sortable" data-sort="size">
+                                        Size <i class="fa-solid fa-sort"></i>
+                                    </th>
+                                    <th class="col-modified sortable" data-sort="modified">
+                                        Modified <i class="fa-solid fa-sort"></i>
+                                    </th>
+                                    <th class="col-actions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="file-list-tbody">
+                                <!-- Populated Dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Bottom Status Bar -->
+                    <footer class="browser-footer">
+                        <div class="stats-info" id="stats-info">
+                            <!-- Populated Dynamically -->
+                        </div>
+                        <div class="multi-select-bar hidden" id="multi-select-bar">
+                            <span class="selected-count" id="selected-count">0 items selected</span>
+                            <div class="multi-actions">
+                                <button class="btn btn-sm btn-primary" id="btn-bulk-download">
+                                    <i class="fa-solid fa-download"></i> Download
+                                </button>
+                                <button class="btn btn-sm btn-accent" id="btn-bulk-compress">
+                                    <i class="fa-solid fa-file-zipper"></i> Compress
+                                </button>
+                                <button class="btn btn-sm btn-secondary" id="btn-bulk-copy">
+                                    <i class="fa-solid fa-copy"></i> Copy
+                                </button>
+                                <button class="btn btn-sm btn-secondary" id="btn-bulk-move">
+                                    <i class="fa-solid fa-up-down-left-right"></i> Move
+                                </button>
+                                <button class="btn btn-sm btn-danger" id="btn-bulk-delete">
+                                    <i class="fa-solid fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+
+                <!-- Info Pane (Right) -->
+                <aside class="info-pane" id="info-pane">
+                    <!-- General Details / Single Selected File Details -->
+                    <div class="info-card-header">
+                        <h3 id="info-title">Directory Info</h3>
+                    </div>
+                    <div class="info-card-body" id="info-body">
+                        <!-- Loaded Dynamically -->
+                    </div>
+                    <div class="info-card-actions hidden" id="info-actions">
+                        <button class="btn btn-primary btn-block" id="btn-info-download">
+                            <i class="fa-solid fa-download"></i> Download
+                        </button>
+                        <button class="btn btn-secondary btn-block" id="btn-info-rename">
+                            <i class="fa-solid fa-pen"></i> Rename
+                        </button>
+                        <button class="btn btn-secondary btn-block" id="btn-info-copy-path">
+                            <i class="fa-solid fa-clipboard"></i> Copy Path
+                        </button>
+                        <button class="btn btn-secondary btn-block" id="btn-info-move">
+                            <i class="fa-solid fa-right-from-bracket"></i> Move
+                        </button>
+                        <button class="btn btn-secondary btn-block" id="btn-info-copy">
+                            <i class="fa-solid fa-copy"></i> Copy
+                        </button>
+                        <button class="btn btn-secondary btn-block hidden" id="btn-info-extract">
+                            <i class="fa-solid fa-file-export"></i> Extract Archive
+                        </button>
+                        <button class="btn btn-danger btn-block" id="btn-info-delete">
+                            <i class="fa-solid fa-trash"></i> Delete
+                        </button>
+                    </div>
+                </aside>
+            </div>
+            </div> <!-- End #file-explorer-view-container -->
+
+            <!-- Packages Admin Tab -->
+            <div class="admin-tab-content hidden" id="view-packages-container">
+                <!-- Installed Client Machines Status Monitoring Grid -->
+                <div class="glass-card margin-bottom-lg">
+                    <div class="card-header-flex">
+                        <h3><i class="fa-solid fa-server"></i> Installed Package Manager Client Status</h3>
+                        <span class="badge badge-active"><i class="fa-solid fa-signal"></i> MySQL Monitoring</span>
+                    </div>
+                    <p class="explanation-text">Status of all package manager instances installed on client machines, active versions, and machine logs.</p>
+                    <div class="table-container compact">
+                        <table class="file-table" id="machines-table">
+                            <thead>
+                                <tr>
+                                    <th>Machine ID</th>
+                                    <th>Store Name</th>
+                                    <th>Installed Version</th>
+                                    <th>Status</th>
+                                    <th>Last Sync</th>
+                                    <th>Log Excerpt</th>
+                                </tr>
+                            </thead>
+                            <tbody id="machines-list-tbody">
+                                <!-- Loaded dynamically from MySQL -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="admin-grid-2">
+                    <!-- Left: Package Catalog list & index.json RAW Editor -->
+                    <div class="glass-card">
+                        <div class="card-header-flex">
+                            <h3><i class="fa-solid fa-folder-tree"></i> Package Index (index.json)</h3>
+                            <div class="card-actions">
+                                <button class="btn btn-secondary btn-sm" id="btn-toggle-json-editor">
+                                    <i class="fa-solid fa-code"></i> Edit JSON Raw
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- List view of packages -->
+                        <div id="packages-list-view" class="packages-list-view">
+                            <div class="table-container compact">
+                                <table class="file-table" id="packages-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Package Name</th>
+                                            <th>Current Version</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="packages-list-tbody">
+                                        <!-- Loaded Dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <!-- Package detailed versions view -->
+                            <div id="package-detail-card" class="glass-subcard hidden">
+                                <div class="subcard-header">
+                                    <h4 id="detail-package-name">Package Name</h4>
+                                    <button class="btn btn-neutral btn-sm" id="btn-close-package-details">&times;</button>
+                                </div>
+                                <div class="table-container compact">
+                                    <table class="file-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Version</th>
+                                                <th>Release Date</th>
+                                                <th>Archive File</th>
+                                                <th>Changelog</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="package-versions-tbody">
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- JSON raw editor view (hidden by default) -->
+                        <div id="packages-json-editor-view" class="packages-json-editor-view hidden">
+                            <p class="explanation-text">Edit the package index file (index.json) directly. Use caution!</p>
+                            <textarea id="packages-raw-json-textarea" class="raw-json-textarea"></textarea>
+                            <div class="editor-buttons margin-top">
+                                <button class="btn btn-primary" id="btn-save-raw-json">
+                                    <i class="fa-solid fa-floppy-disk"></i> Save JSON
+                                </button>
+                                <button class="btn btn-secondary" id="btn-cancel-raw-json">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Release New Version Form -->
+                    <div class="glass-card">
+                        <h3><i class="fa-solid fa-cloud-arrow-up"></i> Release Package / Version</h3>
+                        <form id="form-upload-package" class="admin-form">
+                            <div class="form-group">
+                                <label for="pkg-name">Package Name <span class="text-danger">*</span></label>
+                                <input type="text" id="pkg-name" required placeholder="e.g. edge-package-manager or Linkly">
+                                <div class="suggest-list" id="pkg-name-suggestions"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="pkg-version">Version <span class="text-danger">*</span></label>
+                                <input type="text" id="pkg-version" required placeholder="e.g. 1.3.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="pkg-description">Description</label>
+                                <textarea id="pkg-description" rows="2" placeholder="Brief description of the package"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="pkg-changelog">Changelog / Release Notes</label>
+                                <textarea id="pkg-changelog" rows="3" placeholder="What changed in this version?"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="pkg-release-date">Release Date (Leave empty for today)</label>
+                                <input type="date" id="pkg-release-date">
+                            </div>
+                            <div class="form-group">
+                                <label for="pkg-file">Select Package Archive (.zip) <span class="text-danger">*</span></label>
+                                <input type="file" id="pkg-file" required accept=".zip">
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary btn-block" id="btn-upload-package-submit">
+                                    <i class="fa-solid fa-circle-check"></i> Upload & Update Index
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Admin Tab -->
+            <div class="admin-tab-content hidden" id="view-users-container">
+                <div class="glass-card">
+                    <div class="card-header-flex">
+                        <h3><i class="fa-solid fa-users"></i> Store User Authentication Files</h3>
+                        <button class="btn btn-primary" id="btn-show-create-user-modal">
+                            <i class="fa-solid fa-plus"></i> Create Store User
+                        </button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="file-table" id="users-table">
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Role</th>
+                                    <th>Store ID</th>
+                                    <th>Store Name</th>
+                                    <th>Expiry Date</th>
+                                    <th>Signature</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-list-tbody">
+                                <!-- Loaded Dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Licenses Admin Tab -->
+            <div class="admin-tab-content hidden" id="view-licenses-container">
+                <div class="glass-card">
+                    <div class="card-header-flex">
+                        <h3><i class="fa-solid fa-id-card"></i> Store Licenses</h3>
+                        <button class="btn btn-primary" id="btn-show-create-license-modal">
+                            <i class="fa-solid fa-plus"></i> Create License
+                        </button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="file-table" id="licenses-table">
+                            <thead>
+                                <tr>
+                                    <th>License Key</th>
+                                    <th>Store ID</th>
+                                    <th>Store Name</th>
+                                    <th>Expiry Date</th>
+                                    <th>Remaining Days</th>
+                                    <th>Signature</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="licenses-list-tbody">
+                                <!-- Loaded Dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Site Admin & Sync Tab -->
+            <div class="admin-tab-content hidden" id="view-admin-container">
+                <div class="admin-grid-2">
+                    <!-- Left: Server & Configuration Settings -->
+                    <div class="glass-card">
+                        <h3><i class="fa-solid fa-circle-info"></i> Server Properties</h3>
+                        <div class="properties-list">
+                            <div class="prop-row">
+                                <span class="prop-lbl">Root Directory (Volume)</span>
+                                <span class="prop-val code" id="prop-root-path">Loading...</span>
+                            </div>
+                            <div class="prop-row">
+                                <span class="prop-lbl">Site Authentication</span>
+                                <span class="prop-val" id="prop-auth-status">Loading...</span>
+                            </div>
+                            <div class="prop-row">
+                                <span class="prop-lbl">Master Secret Signature Key</span>
+                                <span class="prop-val code">EDGE-PACKAGE-MANAGER-SECRET-2024</span>
+                            </div>
+                            <div class="prop-row">
+                                <span class="prop-lbl">Active Store Users</span>
+                                <span class="prop-val badge badge-active" id="prop-total-users font-weight-bold">0</span>
+                            </div>
+                            <div class="prop-row">
+                                <span class="prop-lbl">Active Licenses</span>
+                                <span class="prop-val badge badge-success" id="prop-total-licenses font-weight-bold">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Synchronization Utility -->
+                    <div class="glass-card">
+                        <div class="card-header-flex">
+                            <h3><i class="fa-solid fa-rotate"></i> Repository Sync Tool</h3>
+                            <span class="badge" id="sync-status-badge">Checking...</span>
+                        </div>
+                        <p class="explanation-text">Compare packages and catalog database files between Repository 1 (B2) and Repository 2 (GCP) to make sure they are identical backups of each other.</p>
+                        
+                        <div id="sync-comparison-details" class="sync-comparison-details">
+                            <!-- Comparison table or loading indicator loaded dynamically -->
+                        </div>
+                        
+                        <div class="form-actions margin-top">
+                            <button class="btn btn-primary btn-block" id="btn-trigger-sync">
+                                <i class="fa-solid fa-arrows-spin"></i> Synchronize Repositories
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create / Edit Store User Modal -->
+    <div id="modal-user-form" class="modal">
+        <div class="modal-content glass modal-md">
+            <div class="modal-header">
+                <h3 id="user-modal-title">Create Store User</h3>
+                <span class="close-btn" data-modal="modal-user-form">&times;</span>
+            </div>
+            <form id="form-user-admin" class="admin-form">
+                <div class="modal-body">
+                    <input type="hidden" id="user-form-mode" value="create">
+                    <div class="form-group">
+                        <label for="user-username">Username <span class="text-danger">*</span></label>
+                        <input type="text" id="user-username" required placeholder="e.g. store_manager_sydney">
+                    </div>
+                    <div class="form-group">
+                        <label for="user-role">Role <span class="text-danger">*</span></label>
+                        <select id="user-role" class="form-control">
+                            <option value="Super Admin">Super Admin</option>
+                            <option value="Admin">Admin</option>
+                            <option value="Manager" selected>Manager</option>
+                            <option value="Users">Users</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="user-store-id">Store ID <span class="text-danger">*</span></label>
+                        <input type="text" id="user-store-id" required placeholder="e.g. STORE-001">
+                    </div>
+                    <div class="form-group">
+                        <label for="user-store-name">Store Name <span class="text-danger">*</span></label>
+                        <input type="text" id="user-store-name" required placeholder="e.g. North Sydney Store">
+                    </div>
+                    <div class="form-group">
+                        <label for="user-password">Password <span class="text-danger" id="user-password-required-star">*</span></label>
+                        <input type="password" id="user-password" placeholder="Enter password">
+                        <small class="form-text text-muted" id="user-password-help">For security, stored passwords are SHA256 hashed.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="user-expiry-days">Expiry Days (From Now)</label>
+                        <input type="number" id="user-expiry-days" value="365" min="1" placeholder="365">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary" id="btn-user-submit">Create User</button>
+                    <button type="button" class="btn btn-neutral close-modal-btn" data-modal="modal-user-form">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Store License Modal -->
+    <div id="modal-license-form" class="modal">
+        <div class="modal-content glass modal-md">
+            <div class="modal-header">
+                <h3>Create Store License</h3>
+                <span class="close-btn" data-modal="modal-license-form">&times;</span>
+            </div>
+            <form id="form-license-admin" class="admin-form">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="lic-store-id">Store ID <span class="text-danger">*</span></label>
+                        <input type="text" id="lic-store-id" required placeholder="e.g. STORE-001">
+                    </div>
+                    <div class="form-group">
+                        <label for="lic-store-name">Store Name <span class="text-danger">*</span></label>
+                        <input type="text" id="lic-store-name" required placeholder="e.g. North Sydney Store">
+                    </div>
+                    <div class="form-group">
+                        <label for="lic-key">License Key (Optional)</label>
+                        <div style="display:flex; gap:8px;">
+                            <input type="text" id="lic-key" placeholder="Leave blank to auto-generate" style="flex:1;">
+                            <button type="button" class="btn btn-secondary btn-sm" id="btn-generate-lic-key-helper" style="white-space:nowrap;">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Suggest Key
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="lic-expiry-days">Expiry Days</label>
+                        <input type="number" id="lic-expiry-days" value="365" min="1" placeholder="365">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Create License</button>
+                    <button type="button" class="btn btn-neutral close-modal-btn" data-modal="modal-license-form">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Extend/Update Expiry License Modal -->
+    <div id="modal-license-update" class="modal">
+        <div class="modal-content glass modal-sm">
+            <div class="modal-header">
+                <h3>Extend Store License</h3>
+                <span class="close-btn" data-modal="modal-license-update">&times;</span>
+            </div>
+            <form id="form-license-update" class="admin-form">
+                <div class="modal-body">
+                    <input type="hidden" id="lic-update-key">
+                    <div class="form-group">
+                        <label>License Key</label>
+                        <div id="lic-update-key-display" class="static-value code" style="padding:10px; background:rgba(255,255,255,0.05); border-radius:6px; font-weight:bold;">KGS-XXX-XXXX-XXXX</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="lic-update-days">Days to Extend (e.g. 365, 730)</label>
+                        <input type="number" id="lic-update-days" value="365" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="lic-update-expiry">Or set exact date (YYYY-MM-DD)</label>
+                        <input type="date" id="lic-update-expiry">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Update Expiry</button>
+                    <button type="button" class="btn btn-neutral close-modal-btn" data-modal="modal-license-update">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- Modals System -->
+    
+    <!-- Text Preview & Editor Modal -->
+    <div id="modal-text-viewer" class="modal">
+        <div class="modal-content modal-lg glass">
+            <div class="modal-header">
+                <h3 id="text-viewer-filename"><i class="fa-solid fa-file-lines"></i> file.txt</h3>
+                <span class="close-btn" data-modal="modal-text-viewer">&times;</span>
+            </div>
+            <div class="modal-body text-editor-container">
+                <textarea id="text-editor-textarea" readonly class="text-editor"></textarea>
+            </div>
+            <div class="modal-footer">
+                <span class="editor-status" id="editor-status">Viewing mode</span>
+                <div class="editor-buttons">
+                    <button class="btn btn-secondary" id="btn-text-edit-toggle">
+                        <i class="fa-solid fa-pen-to-square"></i> Edit
+                    </button>
+                    <button class="btn btn-primary hidden" id="btn-text-save">
+                        <i class="fa-solid fa-floppy-disk"></i> Save
+                    </button>
+                    <button class="btn btn-secondary" id="btn-text-download">
+                        <i class="fa-solid fa-download"></i> Download
+                    </button>
+                    <button class="btn btn-neutral" id="btn-text-close">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Viewer Modal -->
+    <div id="modal-image-viewer" class="modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3 id="image-viewer-filename"><i class="fa-solid fa-image"></i> image.png</h3>
+                <span class="close-btn" data-modal="modal-image-viewer">&times;</span>
+            </div>
+            <div class="modal-body image-container">
+                <img id="image-viewer-img" src="" alt="Preview">
+            </div>
+            <div class="modal-footer flex-column-start">
+                <div class="image-meta" id="image-meta">
+                    <!-- Loaded dynamically -->
+                </div>
+                <div class="modal-buttons w-100 flex-end">
+                    <button class="btn btn-secondary" id="btn-image-download">
+                        <i class="fa-solid fa-download"></i> Download
+                    </button>
+                    <button class="btn btn-danger" id="btn-image-delete">
+                        <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                    <button class="btn btn-neutral" id="btn-image-close">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Destination Directory Selector Modal (Copy/Move) -->
+    <div id="modal-dest-selector" class="modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3>Select Destination Directory</h3>
+                <span class="close-btn" data-modal="modal-dest-selector">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p class="dest-explanation">Choose a folder to move/copy your selected items:</p>
+                <div class="dest-tree-container">
+                    <div id="dest-folder-tree" class="folder-list-tree">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+                <div class="selected-dest-display">
+                    <strong>Target:</strong> <span id="selected-dest-path">/ (Root)</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="btn-dest-confirm">Select</button>
+                <button class="btn btn-neutral" id="btn-dest-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Folder / Generic Input Modal -->
+    <div id="modal-input" class="modal">
+        <div class="modal-content glass modal-sm">
+            <div class="modal-header">
+                <h3 id="input-modal-title">New Folder</h3>
+                <span class="close-btn" data-modal="modal-input">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="input-field-group">
+                    <label id="input-modal-label" for="generic-input">Folder Name</label>
+                    <input type="text" id="generic-input" class="form-control" placeholder="Enter name...">
+                </div>
+                <div id="input-modal-error" class="text-danger hidden"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="btn-input-submit">Submit</button>
+                <button class="btn btn-neutral" id="btn-input-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Approval PIN Confirmation Modal -->
+    <div id="modal-delete-pin" class="modal">
+        <div class="modal-content glass modal-sm">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-triangle-exclamation text-danger"></i> Approval PIN Required</h3>
+                <span class="close-btn" data-modal="modal-delete-pin">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p class="explanation-text">Enter the approval security PIN to authorize this deletion:</p>
+                <div class="input-field-group">
+                    <label for="delete-approval-pin">Approval PIN Code</label>
+                    <input type="password" id="delete-approval-pin" class="form-control" placeholder="Enter Security PIN" autocomplete="off">
+                </div>
+                <div id="delete-pin-error" class="text-danger hidden margin-top-sm"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="btn-confirm-delete-pin"><i class="fa-solid fa-trash"></i> Confirm Delete</button>
+                <button class="btn btn-neutral" id="btn-cancel-delete-pin">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terminal Log Details Modal -->
+    <div id="modal-machine-logs" class="modal">
+        <div class="modal-content glass modal-md">
+            <div class="modal-header">
+                <h3 id="machine-logs-title"><i class="fa-solid fa-terminal"></i> Terminal Logs</h3>
+                <span class="close-btn" data-modal="modal-machine-logs">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="logs-modal-list" id="machine-logs-list" style="max-height: 400px; overflow-y: auto; font-family: monospace; font-size: 11.5px; background: #faf8f4; border: 1px solid var(--border-color); padding: 16px; border-radius: 8px; line-height: 1.5; color: var(--text-primary);">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-neutral close-modal-btn" data-modal="modal-machine-logs">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden native file input for triggers -->
+    <input type="file" id="native-file-input" multiple class="hidden">
+
+    <!-- Toast Notifications system -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Explorer Scripts -->
+    <script src="/static/js/explorer.js?v=1.0.1"></script>
+</body>
+</html>

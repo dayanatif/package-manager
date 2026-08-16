@@ -1,0 +1,4 @@
+Project-B details:
+Contains deployment scripts and Docker configs.
+Status: In progress
+Date: 2026-01-14

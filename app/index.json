@@ -1,0 +1,201 @@
+{
+    "version": "1.0",
+    "last_updated": "2026-07-09T10:00:00",
+    "total_packages": 17,
+    "packages": {
+        "Paperport": {
+            "name": "Paperport",
+            "current_version": "1.0.0",
+            "description": "Paperport document management software",
+            "versions": [
+                {
+                    "version": "1.0.0",
+                    "file": "Paperport.zip",
+                    "download_url": "/packages/Paperport.zip"
+                }
+            ]
+        },
+        "Linkly": {
+            "name": "Linkly",
+            "current_version": "1.0.0",
+            "description": "Linkly payment integration software",
+            "versions": [
+                {
+                    "version": "1.0.0",
+                    "file": "Linkly Setup.exe.zip",
+                    "download_url": "/packages/Linkly Setup.exe.zip"
+                }
+            ]
+        },
+        "SAM4S": {
+            "name": "SAM4S",
+            "current_version": "1.0.0",
+            "description": "SAM4S printer driver installer",
+            "versions": [
+                {
+                    "version": "1.0.0",
+                    "file": "SAM4s_Printer_Driver_Installer_V2.1.0.zip",
+                    "download_url": "/packages/SAM4s_Printer_Driver_Installer_V2.1.0.zip"
+                }
+            ]
+        },
+        "Brother Printer MFC-L2713DW": {
+            "name": "Brother Printer MFC-L2713DW",
+            "current_version": "1.0.0",
+            "description": "Brother MFC-L2713DW printer driver",
+            "versions": [
+                {
+                    "version": "1.0.0",
+                    "file": "BrotherMFC-L2713DW.EXE.zip",
+                    "download_url": "/packages/BrotherMFC-L2713DW.EXE.zip"
+                }
+            ]
+        },
+        "edge-package-manager": {
+            "name": "Edge Package Manager",
+            "current_version": "1.2.0",
+            "description": "Edge Package Manager - Self-updating package manager",
+            "versions": [
+                {
+                    "version": "1.2.0",
+                    "file": "edge-package-manager-1.2.0.zip",
+                    "download_url": "/packages/edge-package-manager-1.2.0.zip",
+                    "release_date": "2026-07-06",
+                    "changelog": "Added self-update feature, email alerts, and bug fixes"
+                }
+            ]
+        },
+        "Paperport-Bundle": {
+            "name": "Paperport-Bundle",
+            "current_version": "1.0.0",
+            "description": "Paperport-Bundle",
+            "versions": [
+                {
+                    "version": "1.0.0",
+                    "file": "paperport-bundle.zip",
+                    "download_url": "/packages/paperport-bundle.zip"
+                }
+            ]
+        },
+        "SAM4S-Bundle": {
+            "name": "SAM4S-Bundle",
+            "current_version": "1.0.0",
+            "description": "SAM4S-Bundle",
+            "versions": [
+                {
+                    "version": "1.0.0",
+                    "file": "sam4s-bundle.zip",
+                    "download_url": "/packages/sam4s-bundle.zip"
+                }
+            ]
+        },
+        "Kingsleys.Backup": {
+            "name": "Kingsleys.Backup",
+            "current_version": "1.0.0",
+            "description": "Kingsleys Backup Service",
+            "versions": [
+                {
+                    "version": "1.0.0",
+                    "file": "Kingsleys.Backup.zip",
+                    "download_url": "/packages/Kingsleys.Backup.zip"
+                }
+            ]
+        },
+        "Kingsleys.CMS": {
+            "name": "Kingsleys.CMS",
+            "current_version": "1.0.0",
+            "description": "Kingsleys Content Management System",
+            "versions": [
+                {
+                    "version": "1.0.0",
+                    "file": "Kingsleys.CMS.zip",
+                    "download_url": "/packages/Kingsleys.CMS.zip"
+                }
+            ]
+        },
+        "Kingsleys.Invoices.WinApp": {
+            "name": "Kingsleys.Invoices.WinApp",
+            "current_version": "1.0.0",
+            "description": "Kingsleys Invoices Windows Application",
+            "versions": [
+                {
+                    "version": "1.0.0",
+                    "file": "Kingsleys.Invoices.WinApp.zip",
+                    "download_url": "/packages/Kingsleys.Invoices.WinApp.zip"
+                }
+            ]
+        },
+        "Kingsleys.Invoices.WinQueue": {
+            "name": "Kingsleys.Invoices.WinQueue",
+            "current_version": "1.0.0",
+            "description": "Kingsleys Invoices Windows Queue Service",
+            "versions": [
+                {
+                    "version": "1.0.0",
+                    "file": "Kingsleys.Invoices.WinQueue.zip",
+                    "download_url": "/packages/Kingsleys.Invoices.WinQueue.zip"
+                }
+            ]
+        },
+        "Kingsleys.iSMS.Service.CashDrawer": {
+            "name": "Kingsleys.iSMS.Service.CashDrawer",
+            "current_version": "1.0.0",
+            "description": "Kingsleys iSMS Cash Drawer Service",
+            "versions": [
+                {
+                    "version": "1.0.0",
+                    "file": "Kingsleys.iSMS.Service.CashDrawer.zip",
+                    "download_url": "/packages/Kingsleys.iSMS.Service.CashDrawer.zip"
+                }
+            ]
+        },
+        "Kingsleys.iSMS.Service": {
+            "name": "Kingsleys.iSMS.Service",
+            "current_version": "1.0.0",
+            "description": "Kingsleys iSMS Core Service",
+            "versions": [
+                {
+                    "version": "1.0.0",
+                    "file": "Kingsleys.iSMS.Service.zip",
+                    "download_url": "/packages/Kingsleys.iSMS.Service.zip"
+                }
+            ]
+        },
+        "Kingsleys.iSMS.ServiceController": {
+            "name": "Kingsleys.iSMS.ServiceController",
+            "current_version": "1.0.0",
+            "description": "Kingsleys iSMS Service Controller",
+            "versions": [
+                {
+                    "version": "1.0.0",
+                    "file": "Kingsleys.iSMS.ServiceController.zip",
+                    "download_url": "/packages/Kingsleys.iSMS.ServiceController.zip"
+                }
+            ]
+        },
+        "Kingsleys.Maps.Service": {
+            "name": "Kingsleys.Maps.Service",
+            "current_version": "1.0.0",
+            "description": "Kingsleys Maps Service",
+            "versions": [
+                {
+                    "version": "1.0.0",
+                    "file": "Kingsleys.Maps.Service.zip",
+                    "download_url": "/packages/Kingsleys.Maps.Service.zip"
+                }
+            ]
+        },
+        "Kingsleys.ServiceManager": {
+            "name": "Kingsleys.ServiceManager",
+            "current_version": "1.0.0",
+            "description": "Kingsleys Service Manager",
+            "versions": [
+                {
+                    "version": "1.0.0",
+                    "file": "Kingsleys.ServiceManager.zip",
+                    "download_url": "/packages/Kingsleys.ServiceManager.zip"
+                }
+            ]
+        }
+    }
+}
